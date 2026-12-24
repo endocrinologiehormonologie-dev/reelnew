@@ -12,24 +12,78 @@
   },
   "assets": {
     "images": [
-      {"file": "images/shot_01.jpg", "shot": "01 Hook", "tool": "generate_image (text-to-image)", "fallback": "none; Midjourney/Flux not available. Midjourney flags (--ar, --style, --v, --s, --q) stripped; 9:16 stated in prompt"},
-      {"file": "images/shot_02.jpg", "shot": "02 Impact close", "tool": "generate_image", "fallback": "none"},
-      {"file": "images/shot_03.jpg", "shot": "03 ER", "tool": "generate_image", "fallback": "none"},
-      {"file": "images/shot_04.jpg", "shot": "04 3D anatomy", "tool": "generate_image", "fallback": "none"},
-      {"file": "images/shot_05.jpg", "shot": "05 X-ray", "tool": "generate_image", "fallback": "none"},
-      {"file": "images/shot_06.jpg", "shot": "06 ORIF", "tool": "generate_image", "fallback": "first prompt blocked by content moderation; regenerated with softened wording (no exposed bone, plate on instrument tray). Surgeon look and OR setting kept."},
-      {"file": "images/shot_07.jpg", "shot": "07 Cast", "tool": "generate_image", "fallback": "none"},
-      {"file": "images/shot_08.jpg", "shot": "08 Boot + PT", "tool": "generate_image", "fallback": "none"},
-      {"file": "images/shot_09.jpg", "shot": "09 Healed", "tool": "generate_image", "fallback": "none"},
-      {"file": "images/shot_10.jpg", "shot": "10 CTA card", "tool": "generate_image", "fallback": "none"}
+      {
+        "file": "images/shot_01.jpg",
+        "shot": "01 Hook",
+        "tool": "generate_image (text-to-image)",
+        "fallback": "none; Midjourney/Flux not available. Midjourney flags (--ar, --style, --v, --s, --q) stripped; 9:16 stated in prompt"
+      },
+      {
+        "file": "images/shot_02.jpg",
+        "shot": "02 Impact close",
+        "tool": "generate_image",
+        "fallback": "none"
+      },
+      {
+        "file": "images/shot_03.jpg",
+        "shot": "03 ER",
+        "tool": "generate_image",
+        "fallback": "none"
+      },
+      {
+        "file": "images/shot_04.jpg",
+        "shot": "04 3D anatomy",
+        "tool": "generate_image",
+        "fallback": "none"
+      },
+      {
+        "file": "images/shot_05.jpg",
+        "shot": "05 X-ray",
+        "tool": "generate_image",
+        "fallback": "none"
+      },
+      {
+        "file": "images/shot_06.jpg",
+        "shot": "06 ORIF",
+        "tool": "generate_image",
+        "fallback": "first prompt blocked by content moderation; regenerated with softened wording (no exposed bone, plate on instrument tray). Surgeon look and OR setting kept."
+      },
+      {
+        "file": "images/shot_07.jpg",
+        "shot": "07 Cast",
+        "tool": "generate_image",
+        "fallback": "none"
+      },
+      {
+        "file": "images/shot_08.jpg",
+        "shot": "08 Boot + PT",
+        "tool": "generate_image",
+        "fallback": "none"
+      },
+      {
+        "file": "images/shot_09.jpg",
+        "shot": "09 Healed",
+        "tool": "generate_image",
+        "fallback": "none"
+      },
+      {
+        "file": "images/shot_10.jpg",
+        "shot": "10 CTA card",
+        "tool": "generate_image",
+        "fallback": "none"
+      }
     ],
     "motion_clips": {
-      "files": ["clips/clip_01.mp4 ... clips/clip_10.mp4"],
-      "tool": "No video-generation tool available (Veo 3 / Kling / Runway / Luma not reachable).",
-      "fallback": "Ken Burns push-in (zoompan, 1.15x over each shot) on the still image, using ffmpeg. No character animation, no physics, no 3D rotation, no fracture-line pulse. Motion prompts from the brief were NOT executed as video."
+      "files": [
+        "clips/clip_01.mp4 ... clips/clip_10.mp4"
+      ],
+      "tool": "No AI video model available (Veo/Kling/Runway/Luma not reachable). Motion built with ffmpeg zoompan on the stills.",
+      "fallback": "Per-shot camera moves: 01 push-in + handheld shake; 02 fast impact zoom from white flash; 03 pan down to ankle; 04 slow push + pulsing red glow on bones; 05 push-in; 06 dolly sideways; 07 slow push; 08 slide sideways; 09 pull-back; 10 slow zoom + teal pulse. No character animation, no 3D rotation, no physics."
     },
     "voiceover": {
-      "files": ["audio/vo_01.wav ... audio/vo_10.wav"],
+      "files": [
+        "audio/vo_01.wav ... audio/vo_10.wav"
+      ],
       "tool": "generate_speech with an auditioned masculine narration voice (voice-00)",
       "fallback": "ElevenLabs 'Adam' (pNInz6obpgDQGcFmaJgB) not reachable. Voice settings (stability 42, similarity 78, style 0.35, speaker boost, speed 1.06) cannot be set. Speed 1.06 not applied; two lines time-stretched with ffmpeg atempo (line 6 x1.12, line 10 x1.07) to fit slots."
     },
@@ -41,20 +95,35 @@
       "tool": "Mixkit / Freesound / Pixabay not reachable",
       "fallback": "Synthesized placeholder SFX at cue times: bone crack 0:00, impact thud + whoosh 0:04, monitor beep 0:07, heart pulse 0:13, X-ray flap + marker click 0:20, drill whir 0:27, OR monitor beep 0:30, crutch tap 0:37, boot click 0:43, footsteps 0:49. Holographic whir and elastic-band SFX not produced."
     },
-    "master_audio": {"file": "audio/master_audio.wav", "format": "48 kHz mono 16-bit, 58.00s", "mix": "voice 100%, music 15% base with -6 dB duck under voice, SFX 60%"}
+    "master_audio": {
+      "file": "audio/master_audio.wav",
+      "format": "48 kHz mono 16-bit, 58.00s",
+      "mix": "voice 100%, music 15% base with -6 dB duck under voice, SFX 60%"
+    }
   },
   "edit": {
-    "tool": "ffmpeg (imageio-ffmpeg binary installed via pip) + python mixer",
+    "tool": "ffmpeg (imageio-ffmpeg binary) + python (build/build_video.py)",
     "fallback": "CapCut / DaVinci not available",
-    "timeline": "10 shots at brief timestamps (4,3,6,7,7,10,6,6,5,4 s); hard cuts between shots",
+    "timeline": "10 shots at brief timestamps (4,3,6,7,7,10,6,6,5,4 s)",
+    "transitions": "Shot 01->02 white flash (fadewhite, stand-in for Zoom Punch); 02->05 and 06->10 zoom-in (stand-in for Camera In); 05->06 horizontal slide (stand-in for Whip Pan). 0.27 s each.",
+    "effects": "Shot 01 handheld shake; shot 04 pulsing red glow on bones (blend). Motion blur and Image Enhancement NOT applied.",
+    "captions": "Word-by-word captions (136 words), Montserrat ExtraBold, medical keywords in teal. Word timing is an even split across each voiceover line, so it may drift from the spoken words by a fraction of a second.",
+    "headlines": "Per-shot on-screen text in Montserrat ExtraBold / Inter Bold (fonts from npm @fontsource, not the original Adobe/Google distribution). Shot 02 letters build in.",
     "voice_offsets": "Voice lines shifted to avoid overlap: line 2 to 4.5s, line 4 to 14.2s, line 5 to 20.7s, line 6 to 27.0s (ends 38.1s), line 7 to 38.3s, line 10 to 54.0s (ends 57.9s). Drift is up to ~1.1s versus the script timestamps.",
-    "transitions": "NOT applied. Zoom Punch / Camera In / Whip Pan were not implemented; all shots are hard cuts.",
-    "effects": "Shot 01 shake and shot 04 glow pulse NOT applied. Motion blur and Image Enhancement NOT applied.",
-    "captions": "Per-shot on-screen text only (DejaVu Sans Bold). Word-by-word auto-captions with teal keyword highlight NOT generated (no caption/ASR tool). Font substitution: Montserrat ExtraBold / Inter Bold / Space Grotesk not available.",
-    "safe_zone": "Text placed in the middle band (y ~880-1240px). Top 250px and bottom 350px are clear of text, but the shot 10 CTA text is inside the 1000-1300px band.",
-    "color": "Brand palette (navy #0A1931, teal #00C2A8, coral #FF4D4D, gold #FFC107) used in text colors and prompts."
+    "safe_zone": "All text sits between y=700 and y=1450 px, clear of the top 250 px and bottom 350 px.",
+    "color": "Brand palette used in text colors (teal, coral, gold, white)."
   },
-  "thumbnail": {"file": "package/thumbnail.jpg", "size": "1080x1920", "tool": "generate_image", "fallback": "none; prompt used as specified, 'BROKE IN 2 PLACES' text requested inside image (verify legibility)"},
-  "not_completed": ["Motion clips via AI video model", "Original voice (ElevenLabs Adam) and voice settings", "Licensed music and SFX", "Transitions and visual effects", "Word-by-word auto captions", "Brand fonts"],
+  "thumbnail": {
+    "file": "package/thumbnail.jpg",
+    "size": "1080x1920",
+    "tool": "generate_image",
+    "fallback": "none; prompt used as specified, 'BROKE IN 2 PLACES' text requested inside image (verify legibility)"
+  },
+  "not_completed": [
+    "AI-generated motion clips (Veo/Kling/Runway)",
+    "Original ElevenLabs voice and voice settings",
+    "Licensed music and SFX (synthesized placeholders used)",
+    "Motion blur and Image Enhancement"
+  ],
   "compliance": "Educational content. Caption includes 'not medical advice' disclaimer."
 }
